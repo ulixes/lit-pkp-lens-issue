@@ -52,7 +52,7 @@ const styles = {
     color: '#fff',
   },
   input: {
-    width: '100%',
+    width: 'calc(100% - 24px)',
     padding: '12px',
     background: '#1a1a1a',
     border: '1px solid #333',
@@ -60,9 +60,10 @@ const styles = {
     color: '#e0e0e0',
     fontSize: '14px',
     marginBottom: '12px',
+    boxSizing: 'border-box',
   },
   button: {
-    width: '100%',
+    width: 'calc(100% - 24px)',
     padding: '12px 24px',
     background: '#3396ff',
     color: 'white',
@@ -72,6 +73,7 @@ const styles = {
     fontWeight: '500',
     cursor: 'pointer',
     transition: 'opacity 0.2s',
+    boxSizing: 'border-box',
   },
   buttonDisabled: {
     opacity: 0.5,
@@ -257,14 +259,51 @@ export default function App() {
           </div>
         ) : (
           <>
-            <p style={{ fontSize: '14px', color: '#666', margin: '0 0 24px 0' }}>
-              Connected: <span style={{ color: '#4ade80', fontFamily: 'monospace' }}>{address}</span>
-            </p>
+            <div style={{
+              background: '#1a1a1a',
+              border: '1px solid #333',
+              borderRadius: '8px',
+              padding: '16px',
+              marginBottom: '24px',
+            }}>
+              <div style={{ fontSize: '14px', color: '#666', marginBottom: '12px' }}>
+                Connected: <span style={{ color: '#4ade80', fontFamily: 'monospace' }}>{address}</span>
+              </div>
+              <div style={{ fontSize: '12px', color: '#888', lineHeight: '1.6' }}>
+                <div style={{ marginBottom: '8px', color: '#aaa' }}>
+                  💰 <strong>Need test tokens?</strong>
+                </div>
+                <div style={{ marginBottom: '8px', paddingLeft: '12px' }}>
+                  • Lit tokens: <a href="https://chronicle-yellowstone-faucet.getlit.dev/" target="_blank" rel="noopener noreferrer" style={{ color: '#3396ff' }}>Chronicle Yellowstone Faucet</a>
+                </div>
+                <div style={{ marginBottom: '12px', paddingLeft: '12px' }}>
+                  • Lens GRASS: <a href="https://testnet.lenscan.io/faucet" target="_blank" rel="noopener noreferrer" style={{ color: '#3396ff' }}>Lens Testnet Faucet</a>
+                </div>
+                <div style={{ marginBottom: '8px', color: '#aaa' }}>
+                  📝 <strong>How to test:</strong>
+                </div>
+                <div style={{ marginBottom: '4px' }}>
+                  • <strong>Left:</strong> Enter Lens account → Login with your wallet (works ✅)
+                </div>
+                <div style={{ marginBottom: '4px' }}>
+                  • <strong>Right:</strong> Get PKP from{' '}
+                  <a
+                    href="https://naga-v8-interactive-docs.vercel.app/eoa-auth"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#3396ff' }}
+                  >
+                    here
+                  </a>
+                  {' '}→ Enter PKP + Lens account → Login (fails ❌)
+                </div>
+              </div>
+            </div>
 
             <div style={styles.grid}>
               {/* LEFT: Wallet Login (Works) */}
               <div style={styles.card}>
-                <h2 style={styles.cardTitle}>✅ Direct Wallet Login (Works)</h2>
+                <h2 style={styles.cardTitle}>✅ Direct Wallet Login</h2>
 
                 <label style={styles.label}>Lens Account Address</label>
                 <input
@@ -305,7 +344,7 @@ export default function App() {
 
               {/* RIGHT: PKP Login (Fails) */}
               <div style={styles.card}>
-                <h2 style={styles.cardTitle}>❌ PKP Login (Fails with ERC-1271 Error)</h2>
+                <h2 style={styles.cardTitle}>❌ PKP Login</h2>
 
                 <label style={styles.label}>PKP Public Key</label>
                 <input
